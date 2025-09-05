@@ -1,73 +1,217 @@
-# Welcome to your Lovable project
+# VaultLine Secure Logistics
 
-## Project info
+A premium secure logistics platform built with React, TypeScript, Tailwind CSS, and shadcn/ui components. Features military-grade security theming, encrypted tracking, cryptocurrency payment interfaces, and responsive design.
 
-**URL**: https://lovable.dev/projects/d9abf00d-c4d2-47f4-a110-34a052150416
+## 🚀 Tech Stack
 
-## How can I edit this code?
+- **React 18** with TypeScript
+- **Vite** for fast development and building
+- **Tailwind CSS** for styling with custom design system
+- **shadcn/ui** components
+- **React Router** for navigation
+- **Supabase** integration ready
+- **Lucide React** icons
 
-There are several ways of editing your application.
+## 🎨 Design System
 
-**Use Lovable**
+VaultLine uses a premium security-focused design system:
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d9abf00d-c4d2-47f4-a110-34a052150416) and start prompting.
+- **Deep Navy** (#0B1D3A) - Primary brand color
+- **Steel Gray** (#3B3F47) - Secondary neutral
+- **Emerald** (#2F6F4E) - Accent and success states
+- **Platinum** (#D4D8DD) - Light backgrounds
+- **Amber** (#C9A227) - Warnings and highlights
+- **Signal Red** (#B22222) - Alerts and errors
 
-Changes made via Lovable will be committed automatically to this repo.
+Typography uses **Inter** font with bold uppercase headings and clean, professional layouts.
 
-**Use your preferred IDE**
+## 📦 Installation & Setup
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn package manager
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Local Development
 
-Follow these steps:
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   cd vaultline-secure-logistics
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+3. **Start development server:**
+   ```bash
+   npm run dev
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+4. **Open in browser:**
+   Navigate to `http://localhost:8080`
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+## 🌐 Deployment
+
+### Deploy to Vercel
+
+1. **Connect to Vercel:**
+   - Import your GitHub repository to Vercel
+   - Or use Vercel CLI: `vercel`
+
+2. **Environment Variables:**
+   Set these in your Vercel dashboard:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+
+3. **Deploy:**
+   ```bash
+   npm run build
+   vercel --prod
+   ```
+
+### Other Hosting Platforms
+
+The app builds to static files and can be deployed to any static hosting service:
+
+```bash
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+Deploy the `dist/` folder to your hosting platform.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 🗄️ Database Setup (Supabase)
 
-**Use GitHub Codespaces**
+### Connect to Supabase
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+1. **Create Supabase Project:**
+   - Visit [supabase.com](https://supabase.com)
+   - Create a new project
+   - Note your project URL and anon key
 
-## What technologies are used for this project?
+2. **Set Environment Variables:**
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
 
-This project is built with:
+3. **Run Database Schema:**
+   - Open Supabase SQL editor
+   - Run the contents of `sql/supabase_schema.sql`
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Database Tables
 
-## How can I deploy this project?
+The schema includes:
+- `customers` - Contact form submissions
+- `shipments` - Tracking data
+- `tracking_events` - Timeline events
+- `payments` - Cryptocurrency payments
+- `security_logs` - Audit trail
 
-Simply open [Lovable](https://lovable.dev/projects/d9abf00d-c4d2-47f4-a110-34a052150416) and click on Share -> Publish.
+## 🔧 Development
 
-## Can I connect a custom domain to my Lovable project?
+### Project Structure
 
-Yes, you can!
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ui/             # shadcn/ui components
+│   ├── Navbar.tsx      # Navigation component
+│   ├── Footer.tsx      # Footer component
+│   ├── TrackingForm.tsx # Tracking input form
+│   ├── Timeline.tsx    # Shipment timeline
+│   ├── QRGrid.tsx      # Crypto payment QR codes
+│   └── SecurityPromise.tsx # Security features
+├── pages/              # Route pages
+│   ├── Home.tsx        # Homepage
+│   ├── Track.tsx       # Tracking page
+│   ├── Pay.tsx         # Payment page
+│   ├── Services.tsx    # Services & About
+│   └── Contact.tsx     # Contact form
+├── lib/                # Utilities
+│   ├── supabase.ts     # Supabase client
+│   └── utils.ts        # Helper functions
+├── assets/             # Images and media
+└── index.css           # Design system styles
+```
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### Key Features
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- **Multi-page routing** with React Router
+- **Responsive design** mobile-first approach
+- **Dark/light mode** support via CSS variables
+- **Premium animations** hover effects and transitions
+- **SEO optimized** with proper meta tags
+- **TypeScript** full type safety
+
+### Available Scripts
+
+```bash
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run preview      # Preview production build
+npm run lint         # Run ESLint
+```
+
+## 🔒 Security Features
+
+- Military-grade theming and messaging
+- Encrypted tracking number validation
+- Secure form handling
+- Cryptocurrency payment interfaces
+- Security audit logging (when Supabase connected)
+
+## 🎯 Demo Features
+
+### Tracking Demo
+Use tracking number `VL-DEMO-DEMO-DEMO` to see the timeline functionality.
+
+### Payment Demo
+QR codes and wallet addresses are demo data - replace with real addresses for production.
+
+## 📄 Dependencies
+
+### Required Dependencies
+All dependencies are listed in `package.json`. Key packages:
+
+- `react` & `react-dom` - Core React
+- `react-router-dom` - Routing
+- `@tanstack/react-query` - Data fetching
+- `@supabase/supabase-js` - Database client
+- `tailwindcss` - Styling
+- `lucide-react` - Icons
+- Various `@radix-ui` packages for components
+
+### Installation Issues
+If you encounter dependency issues:
+
+1. Clear cache: `npm cache clean --force`
+2. Delete `node_modules` and `package-lock.json`
+3. Run `npm install` again
+
+## 🚀 Production Checklist
+
+Before deploying to production:
+
+- [ ] Replace demo tracking data with real Supabase integration
+- [ ] Update cryptocurrency wallet addresses
+- [ ] Configure real contact forms
+- [ ] Set up proper SSL certificates
+- [ ] Add analytics tracking
+- [ ] Configure error monitoring
+- [ ] Test all forms and functionality
+- [ ] Verify mobile responsiveness
+
+## 📞 Support
+
+For technical support or questions:
+- Check GitHub issues
+- Review Supabase documentation
+- Contact development team
+
+---
+
+Built with ❤️ for secure logistics operations.

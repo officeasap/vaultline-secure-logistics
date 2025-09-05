@@ -1,42 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
+/* VaultLine Secure Logistics Design System */
 @layer base {
   :root {
+    /* VaultLine Brand Colors */
+    --deep-navy: 210 75% 15%;
+    --steel-gray: 215 10% 25%;
+    --emerald: 155 40% 30%;
+    --platinum: 210 15% 85%;
+    --amber: 45 65% 45%;
+    --signal-red: 0 70% 42%;
+    
+    /* Design System Colors */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 210 75% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 210 75% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 210 75% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 210 75% 15%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 210 15% 85%;
+    --secondary-foreground: 210 75% 15%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 210 15% 85%;
+    --muted-foreground: 215 10% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 155 40% 30%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 210 75% 15%;
 
-    --radius: 0.5rem;
+    --radius: 1rem;
+
+    /* VaultLine Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--deep-navy)), hsl(var(--steel-gray)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--emerald)), hsl(var(--amber)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--deep-navy)) 0%, hsl(var(--steel-gray)) 50%, hsl(var(--emerald)) 100%);
+
+    /* VaultLine Shadows */
+    --shadow-premium: 0 25px 50px -12px hsl(var(--deep-navy) / 0.25);
+    --shadow-card: 0 10px 25px -5px hsl(var(--deep-navy) / 0.1);
+    --shadow-button: 0 4px 15px -2px hsl(var(--deep-navy) / 0.2);
+
+    /* VaultLine Animations */
+    --transition-premium: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,6 +122,70 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-['Inter',sans-serif];
+  }
+}
+
+@layer components {
+  /* VaultLine Premium Components */
+  .vaultline-hero {
+    @apply bg-gradient-to-br from-[hsl(var(--deep-navy))] via-[hsl(var(--steel-gray))] to-[hsl(var(--emerald))];
+  }
+
+  .vaultline-card {
+    @apply bg-card rounded-2xl p-8 shadow-[0_10px_25px_-5px_hsl(var(--deep-navy)/0.1)] transition-all duration-300 hover:scale-105 hover:shadow-[0_25px_50px_-12px_hsl(var(--deep-navy)/0.25)];
+  }
+
+  .vaultline-button-primary {
+    @apply bg-[hsl(var(--deep-navy))] text-primary-foreground font-bold uppercase tracking-wide px-8 py-4 rounded-xl shadow-[0_4px_15px_-2px_hsl(var(--deep-navy)/0.2)] transition-all duration-200 hover:scale-105 hover:shadow-[0_8px_25px_-3px_hsl(var(--deep-navy)/0.3)] active:scale-95;
+  }
+
+  .vaultline-button-accent {
+    @apply bg-[hsl(var(--emerald))] text-accent-foreground font-bold uppercase tracking-wide px-8 py-4 rounded-xl shadow-[0_4px_15px_-2px_hsl(var(--emerald)/0.2)] transition-all duration-200 hover:scale-105 hover:shadow-[0_8px_25px_-3px_hsl(var(--emerald)/0.3)] active:scale-95;
+  }
+
+  .vaultline-input {
+    @apply border-2 border-input bg-background px-4 py-3 rounded-xl text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--deep-navy))] focus-visible:border-[hsl(var(--deep-navy))] transition-all duration-200;
+  }
+
+  .vaultline-section {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20;
+  }
+
+  .vaultline-heading {
+    @apply font-bold uppercase tracking-wide text-foreground;
+  }
+
+  .vaultline-grid {
+    @apply grid gap-8;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-[hsl(var(--deep-navy))] to-[hsl(var(--emerald))] bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-[hsl(var(--emerald))] to-[hsl(var(--amber))] bg-clip-text text-transparent;
+  }
+
+  .animate-bounce-subtle {
+    animation: bounce-subtle 2s infinite;
+  }
+
+  @keyframes bounce-subtle {
+    0%, 20%, 53%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40%, 43% {
+      transform: translateY(-5px);
+    }
+    70% {
+      transform: translateY(-3px);
+    }
+    90% {
+      transform: translateY(-2px);
+    }
   }
 }

@@ -61,6 +61,14 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				'vaultline': {
+					'deep-navy': 'hsl(var(--deep-navy))',
+					'steel-gray': 'hsl(var(--steel-gray))',
+					'emerald': 'hsl(var(--emerald))',
+					'platinum': 'hsl(var(--platinum))',
+					'amber': 'hsl(var(--amber))',
+					'signal-red': 'hsl(var(--signal-red))'
 				}
 			},
 			borderRadius: {
