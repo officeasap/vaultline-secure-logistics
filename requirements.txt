@@ -1,16 +1,18 @@
 # VaultLine Secure Logistics - Dependencies & Requirements
 
-## Node.js Dependencies (automatically installed via package.json)
-- @supabase/supabase-js@latest - Supabase client for database operations
-- react@^18.3.1 - Core React library  
-- react-dom@^18.3.1 - React DOM rendering
-- react-router-dom@^6.30.1 - Client-side routing
-- @tanstack/react-query@^5.83.0 - Data fetching and state management
-- tailwindcss - CSS framework for styling
-- typescript - Type safety and development tooling
-- vite - Build tool and development server
-- lucide-react@^0.462.0 - Icon library
-- Various @radix-ui packages for shadcn/ui components
+## Node.js Dependencies
+All dependencies are automatically installed via `package.json`:
+
+- `@supabase/supabase-js@latest` - Supabase client for database operations
+- `react@^18.3.1` - Core React library  
+- `react-dom@^18.3.1` - React DOM rendering
+- `react-router-dom@^6.30.1` - Client-side routing
+- `@tanstack/react-query@^5.83.0` - Data fetching and state management
+- `tailwindcss` - CSS framework for styling
+- `typescript` - Type safety and development tooling
+- `vite` - Build tool and development server
+- `lucide-react@^0.462.0` - Icon library
+- Various `@radix-ui` packages for `shadcn/ui` components
 
 ## Installation Steps
 
@@ -18,64 +20,3 @@
    ```bash
    git clone <repo-url>
    cd vaultline-secure-logistics
-   ```
-
-2. **Install Dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Environment Setup (Optional - for Supabase integration)**
-   Create `.env.local` with:
-   ```
-   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-   ```
-
-4. **Start Development Server**
-   ```bash
-   npm run dev
-   ```
-
-## Build for Production
-
-```bash
-npm run build
-```
-
-## Deploy to Vercel
-
-1. Connect GitHub repository to Vercel
-2. Set environment variables in Vercel dashboard
-3. Deploy automatically on git push
-
-## Supabase Integration
-
-To enable backend functionality:
-1. Click the green Supabase button in Lovable
-2. Connect to your Supabase project  
-3. Run the SQL schema from sql/supabase_schema.sql
-4. Environment variables will be automatically configured
-
-## Known Issues & Solutions
-
-- **Dependency conflicts**: Run `npm cache clean --force` and reinstall
-- **TypeScript errors**: Ensure all @types packages are installed
-- **Build failures**: Check Node.js version (requires v18+)
-- **Supabase errors**: Verify environment variables are set correctly
-
-## Browser Support
-
-- Chrome 90+
-- Firefox 88+  
-- Safari 14+
-- Edge 90+
-
-## Performance Notes
-
-- Images are optimized for web delivery
-- Code splitting enabled via Vite
-- Tailwind CSS is purged for production builds
-- All components are tree-shakeable
-
-All dependencies should install automatically via npm install. If you encounter issues, refer to the individual package documentation or create an issue in the repository.
