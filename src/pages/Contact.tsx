@@ -262,14 +262,7 @@ const Contact = () => {
               <p className="text-sm text-emerald-100 mb-4">
                 For immediate secure communication via encrypted messaging.
               </p>
-              <Button 
-                variant="outline" 
-                className="w-full border-white text-white hover:bg-white hover:text-vaultline-emerald"
-                onClick={() => window.open('https://t.me/vaultlinesecure', '_blank')}
-              >
-                <MessageCircle className="mr-2 h-4 w-4" />
-                Open Telegram Chat
-              </Button>
+             
             </div>
 
             {/* Emergency Notice */}
@@ -278,14 +271,7 @@ const Contact = () => {
               <p className="text-sm mb-4">
                 If your shipment is compromised or you suspect a security breach:
               </p>
-              <Button 
-                variant="outline" 
-                className="w-full border-white text-white hover:bg-white hover:text-vaultline-signal-red"
-                onClick={() => window.open('tel:+15558285899', '_self')}
-              >
-                <Phone className="mr-2 h-4 w-4" />
-                Emergency Hotline
-              </Button>
+             
             </div>
           </div>
         </div>

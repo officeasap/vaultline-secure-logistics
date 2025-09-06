@@ -53,13 +53,10 @@ const Footer = () => {
                 <Clock className="h-4 w-4" />
                 <span>24/7 Secure Operations</span>
               </div>
-              <div className="flex items-center space-x-2 text-gray-300">
-                <Phone className="h-4 w-4" />
-                <span>+1 (555) VAULT-99</span>
-              </div>
+            
               <div className="flex items-center space-x-2 text-gray-300">
                 <Mail className="h-4 w-4" />
-                <span>secure@vaultline.com</span>
+                <span>secure@vaultline.online</span>
               </div>
               <div className="flex items-center space-x-2 text-gray-300">
                 <MapPin className="h-4 w-4" />

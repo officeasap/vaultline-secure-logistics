@@ -1,170 +1,225 @@
-import React, { useState } from 'react';
-import TrackingForm from '@/components/TrackingForm';
-import { Timeline, type TimelineEvent } from '@/components/Timeline';
-import { Shield, AlertCircle } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
-import trackingCenterImage from '@/assets/tracking-center.jpg';
+// frontend/src/pages/Track.tsx
+import React, { useState } from "react";
+import { supabase } from "@/lib/supabase";
+import QRCode from "react-qr-code";
+import { FaPlane, FaShippingFast, FaDollarSign } from "react-icons/fa";
 
-const Track = () => {
-  const [trackingData, setTrackingData] = useState<TimelineEvent[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [trackingNumber, setTrackingNumber] = useState('');
-  const { toast } = useToast();
+type Shipment = {
+  id: string;
+  tracking_number: string;
+  origin: string;
+  destination: string;
+  status: string;
+  receiver_name: string;
+  receiver_address: string;
+  receiver_zip: string;
+  receiver_phone: string;
+  item_type: string;
+  number_of_items: number;
+  declared_value: number;
+  notes: string;
+  sender_name: string;
+  sender_address: string;
+  sender_phone: string;
+  payments?: Payment[];
+};
 
-  // Mock tracking data - in real app this would come from Supabase
-  const mockTrackingData: TimelineEvent[] = [
-    {
-      id: '1',
-      title: 'Secure Package Pickup',
-      description: 'Your high-value item has been collected by our certified secure transport team.',
-      timestamp: '2024-09-05 09:15:00',
-      location: 'VaultLine Secure Facility - New York',
-      status: 'completed',
-      icon: 'shield'
-    },
-    {
-      id: '2',
-      title: 'Security Verification Complete',
-      description: 'Multi-factor authentication and biometric verification completed successfully.',
-      timestamp: '2024-09-05 10:30:00',
-      location: 'Security Processing Center - NY',
-      status: 'completed',
-      icon: 'check'
-    },
-    {
-      id: '3',
-      title: 'In Secure Transit',
-      description: 'Package is currently in our armored transport vehicle with GPS tracking active.',
-      timestamp: '2024-09-05 14:22:00',
-      location: 'Interstate Route - Encrypted Location',
-      status: 'current',
-      icon: 'truck'
-    },
-    {
-      id: '4',
-      title: 'Airport Security Transfer',
-      description: 'Scheduled transfer to secure air cargo with military escort protocols.',
-      timestamp: 'Estimated: 2024-09-05 18:00:00',
-      location: 'JFK International Airport - Secure Wing',
-      status: 'pending',
-      icon: 'plane'
-    },
-    {
-      id: '5',
-      title: 'Delivery Preparation',
-      description: 'Final authentication and secure delivery to recipient address.',
-      timestamp: 'Estimated: 2024-09-06 11:00:00',
-      location: 'VaultLine Facility - Los Angeles',
-      status: 'pending',
-      icon: 'package'
+type Payment = {
+  amount: number;
+  remaining_balance: number;
+  currency: string;
+  method: string;
+  status: string;
+};
+
+export default function Track() {
+  const [tracking, setTracking] = useState("");
+  const [shipment, setShipment] = useState<Shipment | null>(null);
+  const [error, setError] = useState("");
+
+  const handleSearch = async () => {
+    setError("");
+    setShipment(null);
+
+    if (!tracking.startsWith("VL-")) {
+      setError(
+        "⚠️ Invalid format. VaultLine tracking numbers follow format VL-XXXX-XXXX-XXXX"
+      );
+      return;
     }
-  ];
 
-  const handleTrack = async (trackingNum: string) => {
-    setLoading(true);
-    setTrackingNumber(trackingNum);
+    try {
+      const { data, error } = await supabase
+        .from("shipments")
+        .select("*, payments(*)")
+        .eq("tracking_number", tracking)
+        .single();
 
-    // Simulate API call delay
-    setTimeout(() => {
-      // Mock validation - in real app, this would call Supabase RPC
-      if (trackingNum === 'VL-DEMO-DEMO-DEMO') {
-        setTrackingData(mockTrackingData);
-        toast({
-          title: "Tracking Data Retrieved",
-          description: "Secure tracking information loaded successfully.",
-        });
-      } else {
-        toast({
-          title: "Tracking Not Found",
-          description: "No shipment found with that tracking number.",
-          variant: "destructive",
-        });
-        setTrackingData(null);
+      if (error || !data) {
+        setError("❌ Tracking number not found.");
+        return;
       }
-      setLoading(false);
-    }, 2000);
+
+      setShipment(data as Shipment);
+    } catch (err) {
+      setError("❌ Something went wrong while fetching the shipment.");
+      console.error(err);
+    }
+  };
+
+  const buildQRData = (s: Shipment) => {
+    const payment = s.payments && s.payments.length > 0 ? s.payments[0] : null;
+    return `
+📦 VaultLine Shipment
+Tracking No: ${s.tracking_number}
+Status: ${s.status.toUpperCase()}
+
+From: ${s.sender_name}
+Address: ${s.sender_address}
+Telephone: ${s.sender_phone}
+
+To: ${s.receiver_name}
+Address: ${s.receiver_address}
+Zip code: ${s.receiver_zip}
+Phone no: ${s.receiver_phone}
+
+Item type: ${s.item_type}
+Number of items: ${s.number_of_items}
+
+Total shipment cost: $${s.declared_value}
+${payment ? `Remaining balance: $${payment.remaining_balance}` : ""}
+${payment ? `Partial down payment: $${payment.amount}` : ""}
+    `.trim();
+  };
+
+  const statusColor = (status: string) => {
+    switch (status) {
+      case "pending":
+      case "on_hold":
+        return "text-yellow-500";
+      case "delivered":
+      case "paid":
+        return "text-green-600";
+      case "in_transit":
+      case "picked_up":
+      case "arrived_hub":
+        return "text-blue-600";
+      case "cancelled":
+      case "delayed":
+        return "text-red-600";
+      default:
+        return "text-gray-700";
+    }
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section 
-        className="relative py-32 bg-cover bg-center"
-        style={{ 
-          backgroundImage: `linear-gradient(rgba(11, 29, 58, 0.85), rgba(59, 63, 71, 0.75)), url(${trackingCenterImage})` 
-        }}
-      >
-        <div className="vaultline-section text-center text-white">
-          <h1 className="vaultline-heading text-5xl md:text-6xl mb-6">
-            Secure Tracking Portal
-          </h1>
-          <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-            Monitor your high-value shipment with real-time encrypted tracking data.
-          </p>
-        </div>
-      </section>
+    <div className="p-6 max-w-4xl mx-auto">
+      <h1 className="text-4xl font-bold mb-8 text-center text-gray-800">
+        📦 VaultLine Shipment Tracker
+      </h1>
 
-      {/* Tracking Form Section */}
-      <section className="vaultline-section">
-        <TrackingForm onTrack={handleTrack} loading={loading} />
-        
-        {/* Demo Instructions */}
-        <div className="mt-8 max-w-2xl mx-auto">
-          <div className="vaultline-card bg-vaultline-emerald/5 border border-vaultline-emerald/20">
-            <div className="flex items-start space-x-3">
-              <AlertCircle className="h-5 w-5 text-vaultline-emerald mt-1 flex-shrink-0" />
-              <div>
-                <h4 className="font-bold text-vaultline-emerald mb-2">Demo Instructions</h4>
-                <p className="text-sm text-muted-foreground">
-                  Try the demo with tracking number: <code className="bg-muted px-2 py-1 rounded font-mono">VL-DEMO-DEMO-DEMO</code>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Input */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <input
+          type="text"
+          placeholder="Enter Tracking Number (e.g. VL-7012-3360-5001)"
+          value={tracking}
+          onChange={(e) => setTracking(e.target.value)}
+          className="border border-gray-300 rounded-lg p-3 flex-grow text-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+        />
+        <button
+          onClick={handleSearch}
+          className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition text-lg mt-2 sm:mt-0"
+        >
+          Track
+        </button>
+      </div>
 
-      {/* Tracking Results */}
-      {trackingData && (
-        <section className="vaultline-section bg-muted/30">
-          <div className="text-center mb-12">
-            <h2 className="vaultline-heading text-3xl mb-4">Tracking Results</h2>
-            <p className="text-muted-foreground">
-              Shipment ID: <span className="font-mono font-bold">{trackingNumber}</span>
+      {error && (
+        <p className="text-red-600 mb-6 text-center font-semibold">{error}</p>
+      )}
+
+      {shipment && (
+        <div className="bg-white rounded-2xl shadow-xl p-8 space-y-6">
+          {/* Header */}
+          <div className="text-center">
+            <h2 className="text-2xl font-extrabold text-gray-800 mb-2">
+              Tracking Number: <span className="text-green-600">{shipment.tracking_number}</span>
+            </h2>
+            <p className={`font-semibold ${statusColor(shipment.status)}`}>
+              Status: {shipment.status.toUpperCase()}
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            <Timeline events={trackingData} loading={loading} />
-          </div>
+          {/* Sender & Receiver */}
+          <div className="grid sm:grid-cols-2 gap-6">
+            {/* Sender */}
+            <div className="bg-gray-50 rounded-lg p-4 shadow-inner">
+              <h3 className="flex items-center gap-2 font-bold text-blue-700 mb-2">
+                <FaPlane /> From
+              </h3>
+              <p>
+                <span className="font-semibold">{shipment.sender_name}</span><br />
+                {shipment.sender_address}<br />
+                {shipment.sender_phone}
+              </p>
+            </div>
 
-          {/* Security Notice */}
-          <div className="mt-12 max-w-3xl mx-auto">
-            <div className="vaultline-card bg-vaultline-deep-navy text-white">
-              <div className="flex items-center space-x-3 mb-4">
-                <Shield className="h-6 w-6 text-vaultline-emerald" />
-                <h3 className="vaultline-heading text-lg text-vaultline-emerald">Security Notice</h3>
-              </div>
-              <div className="space-y-2 text-sm text-gray-200">
-                <p>• All location data is encrypted and approximate for security purposes</p>
-                <p>• Real-time updates may be delayed up to 15 minutes for operational security</p>
-                <p>• Emergency contact: +1 (555) VAULT-99 (24/7 secure operations)</p>
-                <p>• This tracking session is logged for security and compliance purposes</p>
-              </div>
+            {/* Receiver */}
+            <div className="bg-gray-50 rounded-lg p-4 shadow-inner">
+              <h3 className="flex items-center gap-2 font-bold text-green-700 mb-2">
+                <FaPlane /> To
+              </h3>
+              <p>
+                <span className="font-semibold">{shipment.receiver_name}</span><br />
+                {shipment.receiver_address}<br />
+                Zip code: {shipment.receiver_zip}<br />
+                Phone: {shipment.receiver_phone}
+              </p>
             </div>
           </div>
-        </section>
-      )}
 
-      {loading && (
-        <section className="vaultline-section">
-          <div className="max-w-4xl mx-auto">
-            <Timeline events={[]} loading={true} />
+          {/* Item Info */}
+          <div className="bg-gray-50 rounded-lg p-4 shadow-inner">
+            <h3 className="flex items-center gap-2 font-bold text-purple-700 mb-2">
+              <FaShippingFast /> Shipment Details
+            </h3>
+            <p>
+              <strong>Item type:</strong> {shipment.item_type}<br />
+              <strong>Number of items:</strong> {shipment.number_of_items}<br />
+              <strong>Declared value:</strong> ${shipment.declared_value}
+            </p>
+            {shipment.notes && (
+              <p className="mt-2 text-sm text-gray-500">{shipment.notes}</p>
+            )}
           </div>
-        </section>
+
+          {/* Payment Info */}
+          {shipment.payments && shipment.payments.length > 0 && (
+            <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg shadow-inner">
+              <h3 className="flex items-center gap-2 font-bold text-yellow-700 mb-2">
+                <FaDollarSign /> Payment Info
+              </h3>
+              <p>
+                <strong>Partial down payment:</strong> ${shipment.payments[0].amount}<br />
+                <strong>Remaining balance:</strong> ${shipment.payments[0].remaining_balance}<br />
+                <strong>Currency:</strong> {shipment.payments[0].currency}<br />
+                <strong>Method:</strong> {shipment.payments[0].method}
+              </p>
+            </div>
+          )}
+
+          {/* QR Code */}
+          <div className="mt-6 text-center">
+            <p className="text-sm font-bold mb-2 text-gray-600">
+              📌 Scan QR for full shipment details
+            </p>
+            <div className="inline-block bg-white p-4 rounded-lg shadow-lg">
+              <QRCode value={buildQRData(shipment)} size={200} />
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
-};
-
-export default Track;
+}

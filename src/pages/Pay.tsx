@@ -141,16 +141,16 @@ const Pay = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
-              href="mailto:payments@vaultline.com" 
+              href="mailto:payments@vaultline.online" 
               className="vaultline-button-primary inline-flex items-center justify-center px-8 py-4 text-lg no-underline"
             >
               Email Support
             </a>
             <a 
-              href="tel:+15558285899" 
+              href="tel:#" 
               className="vaultline-button-accent inline-flex items-center justify-center px-8 py-4 text-lg no-underline"
             >
-              Call: +1 (555) VAULT-99
+              
             </a>
           </div>
         </div>

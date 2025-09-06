@@ -18,34 +18,35 @@ const QRGrid = () => {
   const { toast } = useToast();
 
   const cryptoOptions: CryptoPaymentOption[] = [
-    {
-      id: 'btc',
-      name: 'Bitcoin',
-      symbol: 'BTC',
-      address: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
-      qrCode: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudGVyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzMzIj5CVEMgUVI8L3RleHQ+PC9zdmc+',
-      icon: <Bitcoin className="h-6 w-6" />,
-      network: 'Bitcoin Network'
-    },
-    {
-      id: 'eth',
-      name: 'Ethereum',
-      symbol: 'ETH',
-      address: '0x742D35Cc6634C0532925A3b8D027e893C3c2c19A',
-      qrCode: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudGVyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzMzIj5FVEggUVI8L3RleHQ+PC9zdmc+',
-      icon: <Wallet className="h-6 w-6" />,
-      network: 'Ethereum Network'
-    },
-    {
-      id: 'usdt',
-      name: 'Tether',
-      symbol: 'USDT',
-      address: '0x742D35Cc6634C0532925A3b8D027e893C3c2c19A',
-      qrCode: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudGVyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzMzIj5VU0RUIFFSPC90ZXh0Pjwvc3ZnPg==',
-      icon: <DollarSign className="h-6 w-6" />,
-      network: 'ERC-20 (Ethereum)'
-    }
-  ];
+  {
+    id: 'btc',
+    name: 'Bitcoin',
+    symbol: 'BTC',
+    address: 'bc1qyylx77zjsnme7myg2gs5tuv5yscapesjgzwhp2',
+    qrCode: '/BTC-wallet.png', // matches public/BTC-wallet.png
+    icon: <Bitcoin className="h-6 w-6" />,
+    network: 'Bitcoin Network'
+  },
+  {
+    id: 'eth',
+    name: 'Ethereum',
+    symbol: 'ETH',
+    address: '0x1638943DD35ce2E99b595826d1F7d4C5A9a49b3b',
+    qrCode: '/ETH-wallet.png', // matches public/ETH-wallet.png
+    icon: <Wallet className="h-6 w-6" />,
+    network: 'Ethereum Network'
+  },
+  {
+    id: 'usdt',
+    name: 'Tether',
+    symbol: 'USDT',
+    address: '0x1638943DD35ce2E99b595826d1F7d4C5A9a49b3b',
+    qrCode: '/USDT-BEP20-wallet.png', // matches public/USDT-BEP20-wallet.png
+    icon: <DollarSign className="h-6 w-6" />,
+    network: 'ERC-20 (Ethereum)'
+  }
+];
+
 
   const copyToClipboard = async (address: string, symbol: string) => {
     try {
